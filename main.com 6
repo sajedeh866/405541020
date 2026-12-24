@@ -1,0 +1,84 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int choice;
+
+    do {
+        cout << "\n===== MENU =====\n";
+        cout << "1. Mohasebe Resistance\n";
+        cout << "2. Decimal to Binary\n";
+        cout << "0. Exit\n";
+        cout << "Choose: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            double R[4];
+            double minR, maxR, sum = 0;
+
+            cout << "Enter 4 resistances:\n";
+
+            for (int i = 0; i < 4; i++) {
+                cin >> R[i];
+            }
+
+            minR = maxR = R[0];
+
+            for (int i = 0; i < 4; i++) {
+                if (R[i] < minR)
+                    minR = R[i];
+
+                if (R[i] > maxR)
+                    maxR = R[i];
+
+                sum += R[i];
+            }
+
+            cout << "Minimum = " << minR << endl;
+            cout << "Maximum = " << maxR << endl;
+            cout << "Average = " << sum / 4 << endl;
+
+            cout << "Equal pairs:\n";
+
+            for (int i = 0; i < 4; i++) {
+                for (int j = i + 1; j < 4; j++) {
+                    if (R[i] == R[j]) {
+                        cout << "R = " << R[i]
+                             << " Parallel = " << R[i] / 2 << endl;
+                    }
+                }
+            }
+        }
+
+        else if (choice == 2) {
+            int n;
+            string binary = "";
+
+            cout << "Enter decimal number: ";
+            cin >> n;
+
+            if (n == 0) {
+                binary = "0";
+            }
+
+            while (n > 0) {
+                binary = char('0' + n % 2) + binary;
+                n = n / 2;
+            }
+
+            cout << "Binary = " << binary << endl;
+        }
+
+        else if (choice == 0) {
+            cout << "Goodbye!";
+        }
+
+        else {
+            cout << "Invalid choice!" << endl;
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
