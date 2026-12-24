@@ -1,0 +1,32 @@
+#include <iostream>
+#include <cassert>
+#include <cmath>
+using namespace std;
+
+// Intentional logical error
+double milliAmpToAmp(double current) {
+    return current / 100.0; // باید 1000 باشد
+}
+
+// Calculate voltage
+double voltage(double current, double resistance) {
+    return current * resistance;
+}
+
+int main() {
+
+    // Test 1: Zero voltage
+    double v1 = voltage(0, 10);
+    assert(v1 == 0);
+
+    // Test 2: Boundary value
+    double current = milliAmpToAmp(1000);
+    double v2 = voltage(current, 10);
+
+    assert(abs(current - 1.0) < 0.0001);
+    assert(abs(v2 - 10.0) < 0.0001);
+
+    cout << "All tests passed!" << endl;
+
+    return 0;
+}
