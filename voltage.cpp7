@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+// Convert milliampere to ampere
+double milliAmpToAmp(double milliAmp) {
+    return milliAmp / 1000.0;
+}
+
+// Calculate voltage
+double voltage(double current, double resistance) {
+    return current * resistance;
+}
+
+int main() {
+    double I, R;
+
+    cout << "Enter current in milliampere: ";
+    cin >> I;
+
+    cout << "Enter resistance in ohm: ";
+    cin >> R;
+
+    double currentAmp = milliAmpToAmp(I);
+
+    double V = voltage(currentAmp, R);
+
+    cout << "Current in Ampere = " << currentAmp << endl;
+    cout << "Voltage = " << V << " Volt" << endl;
+
+    return 0;
+}
