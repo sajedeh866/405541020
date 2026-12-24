@@ -1,0 +1,45 @@
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    double R[4];
+
+    cout << "Enter 4 resistances:\n";
+
+    for (int i = 0; i < 4; i++) {
+        cin >> R[i];
+    }
+
+    double min = R[0];
+    double max = R[0];
+    double sum = 0;
+
+    for (int i = 0; i < 4; i++) {
+        if (R[i] < min)
+            min = R[i];
+
+        if (R[i] > max)
+            max = R[i];
+
+        sum += R[i];
+    }
+
+    cout << "Minimum = " << min << endl;
+    cout << "Maximum = " << max << endl;
+    cout << "Average = " << sum / 4 << endl;
+
+    cout << "\nEqual pairs:\n";
+
+    for (int i = 0; i < 4; i++) {
+        for (int j = i + 1; j < 4; j++) {
+            if (R[i] == R[j]) {
+                cout << "R = " << R[i]
+                     << " Parallel = " << R[i] / 2 << endl;
+            }
+        }
+    }
+
+    
+    return 0;
+}
